@@ -1,30 +1,42 @@
 import { Link, Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import { ReadingListProvider } from './context/ReadingListContext.jsx';
 import HomePage from './pages/HomePage.jsx';
 import BookDetail from './pages/BookDetail.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
+import ReadingListPage from './pages/ReadingListPage.jsx';
+import SpaceBookingPage from './pages/SpaceBookingPage.jsx';
 
 export default function App() {
   return (
-    <div className="app-shell">
-      <header className="site-header">
-        <div className="header-inner">
-          <Link className="brand" to="/" aria-label="Library Catalog home">
-            <span className="brand-mark" aria-hidden="true">L</span>
-            <span><strong>Open Shelf</strong><small>Library catalog</small></span>
-          </Link>
-          <nav aria-label="Main navigation">
-            <Link className="nav-link" to="/">Discover books</Link>
-          </nav>
-        </div>
-      </header>
-      <main className="main-content">
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/books/:id" element={<BookDetail />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
-      <footer className="site-footer">Open Shelf <span>·</span> Discover your next read.</footer>
-    </div>
+    <ReadingListProvider>
+      <div className="app-shell">
+        <Navbar />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/books/:id" element={<BookDetail />} />
+            <Route path="/reading-list" element={<ReadingListPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route
+              path="/booking"
+              element={
+                <ProtectedRoute>
+                  <SpaceBookingPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <footer className="site-footer">
+          Open Shelf <span>·</span> Discover your next read.
+        </footer>
+      </div>
+    </ReadingListProvider>
   );
 }
 

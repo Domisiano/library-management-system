@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import api from '../lib/api.js';
+import { ReadingListProvider } from '../context/ReadingListContext.jsx';
 import BookGrid from './BookGrid.jsx';
 
 vi.mock('../lib/api.js', () => ({ default: { get: vi.fn() } }));
@@ -17,12 +18,17 @@ const sampleBook = {
 };
 
 function renderGrid(props = {}) {
-  return render(<MemoryRouter><BookGrid genreId="" search="" sortBy="title" {...props} /></MemoryRouter>);
+  return render(
+    <MemoryRouter>
+      <ReadingListProvider>
+        <BookGrid genreId="" search="" sortBy="title" {...props} />
+      </ReadingListProvider>
+    </MemoryRouter>,
+  );
 }
 
 describe('BookGrid', () => {
   beforeEach(() => {
-    cleanup();
     vi.clearAllMocks();
   });
 

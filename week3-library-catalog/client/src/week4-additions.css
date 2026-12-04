@@ -1,0 +1,46 @@
+.week4-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.reading-count{display:inline-grid;place-items:center;min-width:19px;height:19px;margin-left:4px;padding:0 5px;border-radius:20px;background:#edf3ef;color:var(--green);font-size:10px}
+.nav-action,.nav-register{border:0;background:transparent;color:var(--green);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.nav-register{padding:9px 13px;border-radius:7px;background:var(--green);color:#fff}
+.week4-page{padding:42px 0 72px}
+.week4-page h1,.week4-auth-panel h1{margin:0;font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,46px);font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.week4-intro{margin:10px 0 24px;color:var(--muted);font-size:13px;line-height:1.7}
+.week4-page-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
+.button-secondary{border:1px solid var(--line);background:#fff;color:var(--green)}
+.week4-reading-list{display:grid;gap:12px}
+.week4-reading-item{display:flex;align-items:center;gap:16px;padding:15px;background:#fff;border:1px solid var(--line);border-radius:11px}
+.week4-book-initial{width:56px;height:66px;display:grid;place-items:center;flex:none;border-radius:5px;background:linear-gradient(145deg,#d9c49e,#456b5b);color:#fff;font-family:'Playfair Display',serif;font-size:32px}
+.week4-reading-copy{min-width:0;flex:1}
+.week4-reading-copy h2{margin:0 0 4px;font-family:'Playfair Display',serif;font-size:18px}
+.week4-reading-copy p{margin:0 0 4px;color:var(--muted);font-size:11px}
+.week4-reading-copy span{color:var(--green);font-size:10px;font-weight:700}
+.week4-remove{border:0;background:transparent;color:#a45b4c;font-size:11px;font-weight:700;cursor:pointer}
+.week4-save-button{width:100%;margin-top:12px;padding:9px 10px;border:1px solid #dce7df;border-radius:7px;background:#f4f8f5;color:var(--green);font-size:10px;font-weight:700;cursor:pointer}
+.week4-save-button:disabled{opacity:.7;cursor:default}
+.week4-auth-panel{max-width:480px;margin:48px auto 70px;padding:34px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 35px rgba(28,48,41,.04)}
+.week4-auth-panel h1{font-size:34px}
+.week4-auth-panel .week4-intro{margin-bottom:22px}
+.week4-form{display:grid;gap:9px}
+.week4-form label{margin-top:5px;color:var(--ink);font-size:11px;font-weight:700}
+.week4-form input,.week4-form select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.week4-form input:focus,.week4-form select:focus{outline:2px solid rgba(47,98,84,.2);border-color:var(--green)}
+.week4-form button{margin-top:10px}
+.week4-error{margin:5px 0;color:#a33f35;font-size:12px;line-height:1.5}
+.week4-notice{margin:5px 0;color:#397553;font-size:12px;line-height:1.5}
+.week4-auth-switch{margin:20px 0 0;text-align:center;color:var(--muted);font-size:11px}
+.week4-auth-switch a{color:var(--green);font-weight:700}
+.week4-booking-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:50px;align-items:start}
+.week4-booking-layout h1{margin-bottom:8px}
+.week4-booking-form{max-width:560px}
+.week4-time-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.week4-time-grid>div{display:grid;gap:9px}
+.week4-booking-note{margin-top:14px;padding:26px;border-radius:13px;background:#183c35;color:#fff}
+.week4-booking-note .eyebrow{color:#d9bb8b}
+.week4-booking-note h2{margin:0 0 12px;font-family:'Playfair Display',serif;font-size:25px;font-weight:600}
+.week4-booking-note>p:not(.eyebrow){color:#d3dfd9;font-size:12px;line-height:1.8}
+.week4-booking-summary{margin-top:22px;padding:16px;border-radius:9px;background:rgba(255,255,255,.1)}
+.week4-booking-summary h3{margin:0 0 12px;font-size:14px}
+.week4-booking-summary p{margin:7px 0;color:#fff;font-size:11px}
+.week4-booking-summary .week4-notice{color:#d9eddf}
+@media(max-width:760px){.week4-nav{gap:10px}.week4-nav .nav-link{font-size:11px}.week4-booking-layout{grid-template-columns:1fr;gap:20px}.week4-booking-note{margin-top:0}}
+@media(max-width:560px){.week4-nav{gap:8px}.week4-nav .nav-link{font-size:10px}.week4-page-heading{align-items:start;flex-direction:column}.week4-auth-panel{margin:28px auto 50px;padding:25px 20px}.week4-reading-item{gap:10px}.week4-book-initial{width:45px;height:56px}.week4-reading-copy h2{font-size:15px}.week4-remove{font-size:10px}.week4-time-grid{grid-template-columns:1fr}}
