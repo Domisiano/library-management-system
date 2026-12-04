@@ -60,6 +60,36 @@ async function main() {
     });
   }
 
+  const spaces = [
+    {
+      name: 'Quiet Study Room A',
+      description: 'A quiet room for focused individual study.',
+      capacity: 4,
+    },
+    {
+      name: 'Group Study Room B',
+      description: 'A shared room for group discussions and collaborative study.',
+      capacity: 8,
+    },
+    {
+      name: 'Silent Reading Room',
+      description: 'A small, quiet room for reading and individual work.',
+      capacity: 2,
+    },
+  ];
+
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: {
+        description: space.description,
+        capacity: space.capacity,
+        isActive: true,
+      },
+      create: space,
+    });
+  }
+
   const librarianEmail = process.env.SEED_LIBRARIAN_EMAIL?.toLowerCase();
   const librarianPassword = process.env.SEED_LIBRARIAN_PASSWORD;
   if (librarianEmail && librarianPassword) {
@@ -83,7 +113,7 @@ async function main() {
     console.warn('Librarian not seeded: set SEED_LIBRARIAN_EMAIL and SEED_LIBRARIAN_PASSWORD.');
   }
 
-  console.log('Successfully seeded 4 genres and 16 books.');
+  console.log('Successfully seeded 4 genres, 16 books, and 3 study spaces.');
 }
 
 main()
